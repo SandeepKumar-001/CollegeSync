@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Management Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    /* Background */
+    body {
+        background-image: url("{% static 'images/my_college_bg.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+        min-height: 100vh;
+    }
+
+    /* Dark overlay */
+    body::before {
+        content:"";
+        position:absolute; top:0; left:0; width:100%; height:100%;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 0;
+    }
+
+    .content-wrapper {
+        position: relative;
+        z-index: 1;
+        padding-top: 4rem;
+    }
+
+    /* Card styles */
+    .login-card {
+        background-color: rgba(255,255,255,0.95);
+        border-radius: 0.5rem;
+    }
+
+    input, textarea, select {
+        background-color: #e5e7eb; 
+        color: #374151; 
+        border: 1px solid #d1d5db; 
+        border-radius: 0.375rem;
+        padding: 0.5rem 1rem;
+        width: 100%;
+        display: block;
+        appearance: none;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(66,153,225,0.5);
+    }
+
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity:1;
+            transform: translateY(0);
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="content-wrapper py-16">
+    <div class="flex bg-white rounded-lg shadow-lg overflow-hidden mx-auto max-w-sm lg:max-w-4xl login-card fade-in">
+
+        <!-- Left image -->
+        <div class="hidden lg:block lg:w-1/2 bg-cover" 
+            style="background-image: url('/static/images/studsignup.jpg')"></div>
+
+        <!-- Form section -->
+        <div class="w-full p-8 lg:w-1/2">
+            <h2 class="text-2xl font-semibold text-gray-700 text-center">Management Login</h2>
+            <p class="text-xl text-gray-600 text-center">Welcome back!</p>
+
+            {% if error %}
+                <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="mt-6">
+                {% csrf_token %}
+                
+                <div class="mt-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Management ID</label>
+                    <input type="text" name="mngmt_id" required placeholder="Enter your Management ID">
+                </div>
+
+                <div class="mt-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <input type="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <div class="mt-8">
+                    <button type="submit" class="bg-gray-700 text-white font-bold py-2 px-4 w-full rounded hover:bg-gray-600">
+                        Login
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

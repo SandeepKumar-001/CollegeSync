@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Event</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="relative min-h-screen bg-gray-100">
+
+    <!-- Background image with dark overlay -->
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1596495577886-4fcb1b7d29b6?auto=format&fit=crop&w=1470&q=80" 
+             alt="Background" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+    </div>
+
+    <!-- Form container -->
+    <div class="relative z-10 flex items-center justify-center min-h-screen">
+        <div class="w-full max-w-lg bg-white p-10 rounded-2xl shadow-2xl border border-gray-200">
+            <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">Create New Event</h1>
+            <p class="text-gray-600 mb-6 text-center">Fill in the details below to schedule a new event.</p>
+
+            <form method="POST" class="space-y-5">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div>
+                    <label class="block mb-2 font-semibold text-gray-700">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ field.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <button type="submit" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md transition duration-300">
+                    Create Event
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

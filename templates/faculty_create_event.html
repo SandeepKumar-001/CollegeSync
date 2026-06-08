@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Department Event</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="relative min-h-screen bg-gray-100">
+
+    <!-- Background image with dark overlay -->
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1596495577886-4fcb1b7d29b6?auto=format&fit=crop&w=1470&q=80" 
+             alt="Background" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+    </div>
+
+    <!-- Form container -->
+    <div class="relative z-10 flex items-center justify-center min-h-screen px-4">
+        <div class="w-full max-w-lg bg-white p-10 rounded-2xl shadow-2xl border border-gray-300">
+            <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">Create New Department Event</h1>
+            <p class="text-gray-600 mb-6 text-center">Fill in the details below to schedule a new event for your department.</p>
+
+            <form method="POST" class="space-y-5">
+                {% csrf_token %}
+
+                <!-- Title -->
+                <div>
+                    <label class="block mb-2 font-semibold text-gray-700">Title</label>
+                    <input type="text" name="title" value="{{ form.title.value|default_if_none:'' }}" 
+                           class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    {% if form.title.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.title.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block mb-2 font-semibold text-gray-700">Description</label>
+                    <textarea name="description" rows="4" 
+                              class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>{{ form.description.value|default_if_none:'' }}</textarea>
+                    {% if form.description.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.description.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Event Date -->
+                <div>
+                    <label class="block mb-2 font-semibold text-gray-700">Event Date</label>
+                    <input type="date" name="event_date" value="{{ form.event_date.value|default_if_none:'' }}"
+                           class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                    {% if form.event_date.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.event_date.errors|striptags }}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg shadow-md transition duration-300">
+                    Create Event
+                </button>
+
+                <!-- Cancel Button -->
+                <a href="{% url 'faculty_dashboard' %}" 
+                   class="block text-center mt-3 text-gray-600 hover:text-gray-800">
+                    Cancel
+                </a>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

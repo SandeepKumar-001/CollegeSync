@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Events</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <style>
+        body {
+            background: #f8f9fa;
+            padding: 30px;
+        }
+        .event-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+        }
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-group {
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="mb-4 text-center">📅 My Created Events</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if events %}
+        {% for event in events %}
+            <div class="event-card">
+                <div class="event-header">
+                    <h4>{{ event.title }}</h4>
+                    <div class="btn-group">
+                        <a href="{% url 'send_event_reminders' event.id %}" class="btn btn-info btn-sm">Send Reminder</a>
+                        <a href="{% url 'delete_event_fac' event.id %}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
+                    </div>
+                </div>
+                <p><strong>Description:</strong> {{ event.description }}</p>
+                <p><strong>Date:</strong> {{ event.event_date }}</p>
+                <p><strong>Department:</strong> {{ event.department.name }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-warning text-center">No events created yet.</div>
+    {% endif %}
+</div>
+
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

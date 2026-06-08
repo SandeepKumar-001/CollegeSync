@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+
+      <!-- site metas -->
+      <title>Project</title>
+      <meta name="keywords" content="">
+      <meta name="description" content="">
+      <meta name="author" content="">
+
+      <!-- bootstrap css -->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}">
+      <!-- style css -->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+      <!-- Responsive-->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/responsive.css' %}">
+      <!-- fevicon -->
+      <link rel="icon" href="{% static 'images/mycr.png' %}" type="image/gif" />
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" type="text/css" href="{% static 'css/jquery.mCustomScrollbar.min.css' %}">
+      <!-- Font Awesome -->
+      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+      <!-- owl stylesheets --> 
+      <link rel="stylesheet" type="text/css" href="{% static 'css/owl.carousel.min.css' %}">
+      <link rel="stylesheet" type="text/css" href="{% static 'css/owl.theme.default.min.css' %}">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+   </head>
+   <body>
+      <!--header section start -->
+      <div class="header_section">
+         <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+               <div class="logo"><a href="index.html"><img src="{% static 'images/mlogo.png' %}" alt="Logo"></a></div>
+               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+               <span class="navbar-toggler-icon"></span>
+               </button>
+               <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav mr-auto">
+                     <li class="nav-item active"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                     <li class="nav-item"><a class="nav-link" href="{% url 'faculty_signup' %}">Languges</a></li>
+                     <li class="nav-item"><a class="nav-link" href="{% url 'add_department' %}">Services</a></li>
+                     <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                  </ul>
+                  <form class="form-inline my-2 my-lg-0">
+                     <div class="login_text"><a href="{% url 'login' %}">Login</a></div>
+                     
+                  </form>
+               </div>
+            </nav>
+         </div>
+         <!--banner section start -->
+         <div class="banner_section layout_padding">
+            <div class="container">
+               <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel">
+                  <div class="carousel-inner">
+                     <div class="carousel-item active">
+                        <p class="banner_text">Language School</p>
+                        <h1 class="banner_taital">Any <br>language you wants</h1>
+                        <div class="read_bt"><a href="#">Read More</a></div>
+                     </div>
+                     <div class="carousel-item">
+                        <p class="banner_text">Language School</p>
+                        <h1 class="banner_taital">Any <br>language you wants</h1>
+                        <div class="read_bt"><a href="#">Read More</a></div>
+                     </div>
+                     <div class="carousel-item">
+                        <p class="banner_text">Language School</p>
+                        <h1 class="banner_taital">Any <br>language you wants</h1>
+                        <div class="read_bt"><a href="#">Read More</a></div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <!--banner section end -->
+      </div>
+      <div class="container">
+         <div class="play_icon"><a href="#"><img src="{% static 'images/play-icon.png' %}" alt="Play"></a></div>
+      </div>
+      <!--header section end -->
+      <!--language  section start -->
+      <div class="language_section layout_padding">
+         <div class="container">
+            <h1 class="language_taital">Start Now</h1>
+            <h1 class="language_taital_1">Learn a new language </h1>
+            <div class="language_section_2 layout_padding">
+               <div class="row">
+                  <div class="col-lg-3 col-sm-6">
+                     <div class="box_main">
+                        <div class="icon_1"><img src="{% static 'images/icon-1.png' %}" alt=""></div>
+                        <h6 class="heavy_text">An Easy <br>Study Approach</h6>
+                     </div>
+                     <div class="readmore_bt"><a href="#">Read More</a></div>
+                  </div>
+                  <div class="col-lg-3 col-sm-6">
+                     <div class="box_main active">
+                        <div class="icon_1"><img src="{% static 'images/icon-2.png' %}" alt=""></div>
+                        <h6 class="heavy_text">Free <br>Teaching Materials</h6>
+                     </div>
+                     <div class="readmore_bt active"><a href="#">Read More</a></div>
+                  </div>
+                  <div class="col-lg-3 col-sm-6">
+                     <div class="box_main">
+                        <div class="icon_1"><img src="{% static 'images/icon-3.png' %}" alt=""></div>
+                        <h6 class="heavy_text">A Free <br>Mobile Application</h6>
+                     </div>
+                     <div class="readmore_bt"><a href="#">Read More</a></div>
+                  </div>
+                  <div class="col-lg-3 col-sm-6">
+                     <div class="box_main">
+                        <div class="icon_1"><img src="{% static 'images/icon-4.png' %}" alt=""></div>
+                        <h6 class="heavy_text">An <br>Accredited School</h6>
+                     </div>
+                     <div class="readmore_bt"><a href="#">Read More</a></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!--language  section end -->
+      <!--services section start -->
+      <div class="services_section layout_padding">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-6">
+                  <h1 class="language_taital">High Quality</h1>
+                  <h1 class="language_taital_1">Let's Start Your Education!</h1>
+                  <p class="services_text">It is a long established fact that a reader will be distracted by the readable </p>
+                  <div class="appoinment_bt"><a href="#">Make Appoinment</a></div>
+               </div>
+               <div class="col-md-6">
+                  <div class="image_1"><img src="{% static 'images/img-1.png' %}" alt=""></div>
+                  <div class="image_2"><img src="{% static 'images/img-2.png' %}" alt=""></div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!--services section end -->
+      <!--gallery section start -->
+      <div class="gallery_section layout_padding">
+         <div class="container">
+            <h1 class="gallery_taital">Our All Language Videos</h1>
+            <p class="gallery_text">It is a long established fact that a reader will be distracted by the readable </p>
+            <div class="gallery_section_2 layout_padding">
+               <div id="main_slider" class="carousel slide" data-ride="carousel">
+                  <div class="carousel-inner">
+                     <div class="carousel-item active">
+                        <div class="row">
+                           <div class="col-lg-4 col-md-6">
+                              <div class="image_3">
+                                 <div class="play_icon_2"><a href="#"><img src="{% static 'images/play-icon-2.png' %}" alt=""></a></div>
+                                 <h6 class="language_text">Language chinese</h6>
+                              </div>
+                           </div>
+                           <div class="col-lg-4 col-md-6">
+                              <div class="image_4">
+                                 <div class="play_icon_2"><a href="#"><img src="{% static 'images/play-icon-2.png' %}" alt=""></a></div>
+                                 <h6 class="language_text">Language chinese</h6>
+                              </div>
+                           </div>
+                           <div class="col-lg-4 col-md-6">
+                              <div class="image_5">
+                                 <div class="play_icon_2"><a href="#"><img src="{% static 'images/play-icon-2.png' %}" alt=""></a></div>
+                                 <h6 class="language_text">Language chinese</h6>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <!-- More carousel items can go here -->
+                  </div>
+                  <a class="carousel-control-prev" href="#main_slider" role="button" data-slide="prev">
+                  <i class="fa fa-arrow-left"></i>
+                  </a>
+                  <a class="carousel-control-next" href="#main_slider" role="button" data-slide="next">
+                  <i class="fa fa-arrow-right"></i>
+                  </a>
+               </div>
+            </div>
+         </div>
+      </div>
+      
+      <script src="{% static 'js/jquery.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+      <script src="{% static 'js/jquery-3.0.0.min.js' %}"></script>
+      <script src="{% static 'js/plugin.js' %}"></script>
+      <!-- sidebar -->
+      <script src="{% static 'js/jquery.mCustomScrollbar.concat.min.js' %}"></script>
+      <script src="{% static 'js/custom.js' %}"></script>
+      <!-- javascript --> 
+      <script src="{% static 'js/owl.carousel.js' %}"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.js"></script>
+   </body>
+</html>
